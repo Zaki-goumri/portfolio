@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { chapters } from "@/lib/portfolio-data"
-import { Crow, Mangekyo, Sharingan } from "./icons"
+import { Crow } from "./icons"
+import { LogoEye } from "./logo-eye"
 import { TOTAL_CROWS, useCrowHunt } from "./crow-hunt"
 
 export function Nav() {
@@ -34,14 +35,11 @@ export function Nav() {
     return () => observer.disconnect()
   }, [])
 
-  const Eye = awakened ? Mangekyo : Sharingan
-
   return (
     <header className="sticky top-0 z-40 border-b border-crimson-500/20 bg-black/80 backdrop-blur">
       <div className="max-w-6xl mx-auto flex items-center gap-4 px-4 h-14">
-        <a href="#origin" className="flex items-center gap-2 shrink-0" aria-label="Back to top">
-          <Eye className="w-7 h-7" style={{ transform: `rotate(${scroll * 720}deg)` }} />
-          <span className="font-brush text-xl text-crimson-400">ZG</span>
+        <a href="#origin" className="shrink-0" aria-label="Back to top">
+          <LogoEye rotation={scroll * 720} awakened={awakened} />
         </a>
         <nav className="flex-1 overflow-x-auto no-scrollbar">
           <ul className="flex gap-1 text-xs md:text-sm whitespace-nowrap">
