@@ -11,6 +11,58 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        black: "#0d0b10",
+        crimson: {
+          50: "#fdf0f1",
+          100: "#fbdde0",
+          200: "#f6b9bf",
+          300: "#f7d6c1",
+          400: "#e8475a",
+          500: "#d03749",
+          600: "#b23039",
+          700: "#8f2530",
+          800: "#6b1c25",
+          900: "#3d1118",
+          950: "#22090d",
+        },
+        ink: {
+          50: "#f3f5f6",
+          100: "#e2e7e9",
+          200: "#c4cdd1",
+          300: "#9eabb1",
+          400: "#75868e",
+          500: "#56676f",
+          600: "#3f4f56",
+          700: "#314149",
+          800: "#1f292e",
+          900: "#14191c",
+          950: "#0e1215",
+        },
+        steel: {
+          300: "#b4c4cb",
+          400: "#8fa5ae",
+          500: "#5f7a85",
+          600: "#4a616b",
+          900: "#1b2a30",
+        },
+        wine: {
+          300: "#eba7b2",
+          400: "#d9798a",
+          500: "#a8384f",
+          600: "#862a3e",
+          900: "#3a1520",
+        },
+        blood: {
+          400: "#f0405f",
+          500: "#eb143d",
+          600: "#c40f31",
+        },
+        paper: {
+          300: "#fde9da",
+          400: "#fdddc6",
+          500: "#e9c2a6",
+          600: "#d1a586",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -92,6 +144,7 @@ const config: Config = {
       fontFamily: {
         mono: ["var(--font-fira)", "ui-monospace", "SFMono-Regular", "monospace"],
         vt323: ["var(--font-vt323)", "monospace"],
+        brush: ["var(--font-brush)", "cursive"],
       },
     },
   },

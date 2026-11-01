@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 10 10% 4%;
-    --foreground: 120 100% 85%;
-    --card: 10 10% 6%;
-    --card-foreground: 120 100% 85%;
-    --popover: 10 10% 4%;
-    --popover-foreground: 120 100% 85%;
-    --primary: 120 100% 55%;
-    --primary-foreground: 10 10% 4%;
-    --secondary: 10 10% 12%;
-    --secondary-foreground: 120 100% 85%;
-    --muted: 10 10% 8%;
-    --muted-foreground: 120 20% 65%;
-    --accent: 120 100% 55%;
-    --accent-foreground: 10 10% 4%;
-    --destructive: 0 84% 60%;
+    --background: 270 18% 5%;
+    --foreground: 24 85% 88%;
+    --card: 200 20% 7%;
+    --card-foreground: 24 85% 88%;
+    --popover: 270 18% 5%;
+    --popover-foreground: 24 85% 88%;
+    --primary: 353 77% 59%;
+    --primary-foreground: 270 18% 5%;
+    --secondary: 200 16% 14%;
+    --secondary-foreground: 24 85% 88%;
+    --muted: 200 16% 9%;
+    --muted-foreground: 200 10% 65%;
+    --accent: 353 77% 59%;
+    --accent-foreground: 270 18% 5%;
+    --destructive: 348 85% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 10 10% 15%;
-    --input: 10 10% 15%;
-    --ring: 120 100% 55%;
+    --border: 200 16% 18%;
+    --input: 200 16% 18%;
+    --ring: 353 61% 52%;
     --radius: 0.5rem;
   }
 }
@@ -33,8 +33,8 @@
   }
   body {
     @apply bg-background text-foreground font-mono;
-    background: #0a0a0a;
-    color: #39ff14;
+    background: #0d0b10;
+    color: #f7d6c1;
     font-family: "Fira Code", "Courier New", monospace;
   }
 }
@@ -81,28 +81,35 @@
 }
 
 .neon-glow {
-  box-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 15px #39ff14;
+  box-shadow: 0 0 6px rgba(208, 55, 73, 0.7), 0 0 14px rgba(208, 55, 73, 0.45), 0 0 24px rgba(235, 20, 61, 0.25);
 }
 
 .neon-text {
-  text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 15px #39ff14;
+  text-shadow: 0 0 6px rgba(208, 55, 73, 0.8), 0 0 14px rgba(208, 55, 73, 0.4);
 }
 
 .scan-lines {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+}
+
+.scan-lines {
+  background-image: radial-gradient(ellipse at top, rgba(208, 55, 73, 0.14), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(63, 79, 86, 0.25), transparent 55%);
+  background-attachment: fixed;
 }
 
 .scan-lines::before {
   content: "";
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(transparent 50%, rgba(57, 255, 20, 0.03) 50%);
+  background: linear-gradient(transparent 50%, rgba(208, 55, 73, 0.035) 50%);
   background-size: 100% 4px;
   pointer-events: none;
+  z-index: 60;
 }
 
 .animate-fade-in {
@@ -126,4 +133,190 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+::selection {
+  background: #d03749;
+  color: #fdddc6;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0b10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f4f56;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d03749;
+}
+
+.sharingan {
+  position: relative;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px #d03749, 0 0 20px rgba(235, 20, 61, 0.45);
+}
+
+.crow-float {
+  animation: crowFloat 6s ease-in-out infinite;
+}
+
+@keyframes crowFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crow-float,
+  .glitch,
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.crow-burst {
+  opacity: 0;
+  animation: crowBurst 1.4s ease-out forwards;
+}
+
+@keyframes crowBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.1);
+  }
+}
+
+.crow-idle {
+  animation: crowIdle 3s ease-in-out infinite;
+}
+
+@keyframes crowIdle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.crow-flee {
+  animation: crowFlee 1s ease-in forwards;
+}
+
+@keyframes crowFlee {
+  to {
+    opacity: 0;
+    transform: translate(120px, -160px) rotate(-20deg) scale(1.4);
+  }
+}
+
+.crow-send {
+  animation: crowSend 1.2s ease-in forwards;
+}
+
+@keyframes crowSend {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(260px, -220px) scale(1.5);
+  }
+}
+
+.tsukuyomi {
+  background: radial-gradient(circle at center, #eb143d 0%, #b23039 55%, #3d1118 100%);
+  animation: tsukuyomiIn 3.2s ease-in-out forwards;
+}
+
+@keyframes tsukuyomiIn {
+  0% {
+    opacity: 0;
+    filter: invert(1);
+  }
+  10% {
+    opacity: 1;
+    filter: invert(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.scroll-card::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(#d03749, #3d1118);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spin-slow,
+  .crow-idle,
+  .crow-burst,
+  .tsukuyomi {
+    animation-duration: 0.01ms;
+  }
+}
+
+.spin-fast {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-fast {
+    animation-duration: 6s;
+  }
 }
