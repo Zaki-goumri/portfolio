@@ -1,3 +1,5 @@
+import { MangekyoEye } from "./mangekyo"
+
 type IconProps = { className?: string; style?: React.CSSProperties }
 
 export function Sharingan({ className, style }: IconProps) {
@@ -17,19 +19,7 @@ export function Sharingan({ className, style }: IconProps) {
 }
 
 export function Mangekyo({ className, style }: IconProps) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} style={style} aria-hidden="true">
-      <circle cx="50" cy="50" r="47" fill="#eb143d" stroke="#0d0b10" strokeWidth="5" />
-      <circle cx="50" cy="50" r="30" fill="#0d0b10" />
-      {[0, 120, 240].map((a) => (
-        <g key={a} transform={`rotate(${a} 50 50)`}>
-          <path d="M50 50 C 58 30, 76 18, 94 40 C 80 32, 66 38, 58 52 Z" fill="#0d0b10" />
-          <path d="M50 30 C 56 36, 58 44, 54 48 C 52 42, 48 38, 42 36 Z" fill="#eb143d" />
-        </g>
-      ))}
-      <circle cx="50" cy="50" r="6" fill="#eb143d" />
-    </svg>
-  )
+  return <MangekyoEye id="itachi" className={className} style={style} />
 }
 
 export function Crow({ className, style }: IconProps) {
