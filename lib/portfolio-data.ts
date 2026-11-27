@@ -136,6 +136,21 @@ export const missions = [
 
 export const techniques = [
   {
+    title: "zaki-chan",
+    subtitle: "GPT Language Model From Scratch",
+    kind: "Personal Project",
+    year: "2026",
+    description: "Tiny GPT-style transformer written from scratch in NumPy, with no deep learning framework, to understand how language models work from the inside.",
+    highlights: [
+      "Embeddings, causal multi-head attention, layer norm, and feed-forward blocks written by hand",
+      "Hand-written backpropagation for every layer, verified against numeric gradients",
+      "NumPy/CuPy backend so the same code trains on CPU or an NVIDIA GPU (Colab T4)",
+      "Character-level models trained on Shakespeare (loss 4.4 → 1.56) and Moroccan Darija",
+    ],
+    technologies: ["Python", "NumPy", "CuPy", "Transformers", "Backpropagation"],
+    github: "https://github.com/Zaki-goumri/zaki-chan",
+  },
+  {
     title: "Vexo",
     subtitle: "S3-Compatible Object Store",
     kind: "Personal Project",
