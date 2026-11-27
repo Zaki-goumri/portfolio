@@ -214,7 +214,7 @@ export const battles = [
     title: "Qurbani Management Platform",
     event: "JunctionX Algiers",
     date: "Apr 2025",
-    result: "4th place",
+    result: "1st place",
     description: "Platform for AI-based sacrifice video validation and transparent donation tracking.",
     achievements: [
       "Trained AI model to detect sheep presence and donor name in sacrifice videos",
